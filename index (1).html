@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡La gran feria del colchón!</title>
+<meta name="description" content="Colchones básico, medio y gama alta. Cotiza por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --peach: #FFDDC7;
+    --peach-soft: #FFEADB;
+    --peach-deep: #F7C3A1;
+    --ink: #3A1D2A;
+    --ink-soft: #6B4655;
+    --gold: #B8872B;
+    --white: #FFFAF5;
+    --whatsapp: #1FA855;
+    --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+    --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--body);
+    background: var(--peach);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  /* ---------- Barra superior ---------- */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem;
+    padding: .8rem clamp(1rem, 4vw, 3rem);
+    background: var(--peach);
+    border-bottom: 2px solid var(--ink);
+  }
+  .logo {
+    font-family: var(--display); font-weight: 800; font-size: 1.15rem;
+    text-decoration: none; letter-spacing: -.01em;
+  }
+  .btn-cotizar {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--ink); color: var(--white);
+    font: 700 1rem var(--body);
+    padding: .6rem 1.3rem; border-radius: 999px;
+    text-decoration: none;
+    transition: background .2s;
+  }
+  .btn-cotizar:hover { background: var(--whatsapp); }
+  .btn-cotizar svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* ---------- Portada ---------- */
+  .hero {
+    padding: clamp(3rem, 9vw, 7rem) clamp(1rem, 4vw, 3rem) clamp(2.5rem, 6vw, 5rem);
+    max-width: 1100px; margin: 0 auto;
+  }
+  .hero h1 {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(2.8rem, 10vw, 7.5rem);
+    line-height: .95; letter-spacing: -.035em;
+    max-width: 12ch;
+  }
+  .hero p {
+    margin-top: 1.5rem; max-width: 46ch;
+    font-size: 1.2rem; color: var(--ink-soft);
+  }
+  .hero .acciones { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .8rem; }
+  .btn-sec {
+    display: inline-block; text-decoration: none; font-weight: 700;
+    padding: .7rem 1.4rem; border-radius: 999px;
+    border: 2px solid var(--ink);
+  }
+  .btn-sec:hover { background: var(--ink); color: var(--white); }
+
+  /* ---------- Colchones ---------- */
+  section { padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem); }
+  .contenedor { max-width: 1100px; margin: 0 auto; }
+  h2 {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.025em; line-height: 1.05;
+  }
+  .sub { margin-top: .6rem; color: var(--ink-soft); max-width: 52ch; }
+
+  .colchones {
+    display: grid; gap: 1.5rem; margin-top: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    align-items: stretch;
+  }
+  .tarjeta {
+    background: var(--peach-soft);
+    border: 2px solid var(--ink);
+    border-radius: 20px;
+    padding: 1.5rem;
+    display: flex; flex-direction: column;
+  }
+  .tarjeta .imagen {
+    background: var(--peach-deep);
+    border-radius: 14px;
+    padding: 1.2rem .5rem .4rem;
+    margin-bottom: 1.2rem;
+    display: flex; align-items: flex-end; justify-content: center;
+    min-height: 210px;
+  }
+  .tarjeta .imagen svg, .tarjeta .imagen img { width: 100%; height: auto; max-height: 230px; object-fit: contain; mix-blend-mode: multiply; }
+  .tarjeta h3 { font-family: var(--display); font-size: 1.6rem; line-height: 1.1; }
+  .tarjeta .desc { margin-top: .5rem; color: var(--ink-soft); flex: 1; }
+  .precio {
+    margin-top: 1rem;
+    font-family: var(--display); font-weight: 800; font-size: 2rem; letter-spacing: -.02em;
+  }
+  .precio small { font: 500 .9rem var(--body); color: var(--ink-soft); }
+  .tarjeta button {
+    margin-top: 1rem; cursor: pointer;
+    font: 700 1rem var(--body);
+    padding: .75rem 1rem; border-radius: 12px;
+    border: 2px solid var(--ink); background: transparent; color: var(--ink);
+  }
+  .tarjeta button:hover { background: var(--ink); color: var(--white); }
+
+  /* Gama alta: la tarjeta protagonista */
+  .tarjeta.premium {
+    background: var(--ink); color: var(--white);
+    border-color: var(--gold);
+  }
+  .tarjeta.premium .imagen { background: #54303F; }
+  .tarjeta.premium .desc { color: #E9CFC0; }
+  .tarjeta.premium .precio small { color: #E9CFC0; }
+  .tarjeta.premium button { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  .tarjeta.premium button:hover { background: var(--white); border-color: var(--white); }
+  .sello {
+    align-self: flex-start;
+    background: var(--gold); color: var(--ink);
+    font-weight: 700; font-size: .85rem;
+    padding: .25rem .8rem; border-radius: 999px; margin-bottom: .8rem;
+  }
+
+  /* ---------- Formulario ---------- */
+  .formulario { background: var(--peach-soft); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+  .formulario .contenedor { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  form { display: grid; gap: 1rem; }
+  label { font-weight: 700; display: grid; gap: .35rem; }
+  input, select {
+    font: 400 1rem var(--body); color: var(--ink);
+    padding: .8rem 1rem; border-radius: 12px;
+    border: 2px solid var(--ink); background: var(--white);
+    width: 100%;
+  }
+  form button {
+    cursor: pointer; font: 700 1.05rem var(--body);
+    padding: .9rem 1rem; border-radius: 12px; border: 2px solid var(--ink);
+    background: var(--whatsapp); color: #fff;
+  }
+  form button:hover { background: var(--ink); }
+  .aviso { font-size: .9rem; color: var(--ink-soft); }
+  .error { color: #A3262A; font-weight: 700; min-height: 1.4em; }
+
+  footer { padding: 2rem; text-align: center; color: var(--ink-soft); font-size: .95rem; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#inicio">Feria del colchón</a>
+  <a class="btn-cotizar" id="btnCotizar" href="https://wa.me/573208027555?text=Hola%2C%20quiero%20cotizar%20un%20colch%C3%B3n" target="_blank" rel="noopener">
+    Cotizar
+  </a>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <h1>¡La gran feria del colchón!</h1>
+    <p>Elige el colchón que mejor se ajusta a tu descanso y a tu presupuesto. Cotiza directo por WhatsApp.</p>
+    <div class="acciones">
+      <a class="btn-sec" href="#colchones">Ver colchones</a>
+      <a class="btn-sec" href="#datos">Dejar mis datos</a>
+    </div>
+  </div>
+
+  <!-- ===== COLCHONES ===== -->
+  <section id="colchones">
+    <div class="contenedor">
+      <h2>Tres opciones para dormir mejor</h2>
+      <p class="sub">Del colchón esencial a la línea Platino Diamante. Todos los precios en pesos colombianos.</p>
+
+      <div class="colchones">
+
+        <!-- BÁSICO -->
+        <article class="tarjeta">
+          <div class="imagen">
+            <img src="img/basico.webp" alt="Colchón básico" loading="lazy">
+          </div>
+          <h3>Básico</h3>
+          <p class="desc">Firme, fresco y resistente. Ideal para habitaciones de invitados o para empezar a dormir bien sin gastar de más.</p>
+          <p class="precio">$950.000 <small>COP</small></p>
+          <button type="button" data-colchon="Básico ($950.000)">Cotizar este colchón</button>
+        </article>
+
+        <!-- MEDIO -->
+        <article class="tarjeta">
+          <div class="imagen">
+            <img src="img/medio.webp" alt="Colchón medio" loading="lazy">
+          </div>
+          <h3>Medio</h3>
+          <p class="desc">Resortes y espuma de mayor densidad con un acolchado más grueso. El equilibrio entre soporte y comodidad.</p>
+          <p class="precio">$1.255.000 <small>COP</small></p>
+          <button type="button" data-colchon="Medio ($1.255.000)">Cotizar este colchón</button>
+        </article>
+
+        <!-- GAMA ALTA -->
+        <article class="tarjeta premium">
+          <span class="sello">Platino Diamante · Comodidad Premium</span>
+          <div class="imagen">
+            <img src="img/gama-alta.jpg" alt="Colchón gama alta Platino Diamante" loading="lazy">
+          </div>
+          <h3>Gama alta</h3>
+          <p class="desc">Nuestra línea más completa: acolchado tipo diamante, múltiples capas de confort y soporte para un descanso de hotel cinco estrellas.</p>
+          <p class="precio">$3.500.000 <small>COP</small></p>
+          <button type="button" data-colchon="Gama alta - Platino Diamante ($3.500.000)">Cotizar este colchón</button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FORMULARIO ===== -->
+  <section id="datos" class="formulario">
+    <div class="contenedor">
+      <div>
+        <h2>Déjanos tus datos y te escribimos</h2>
+        <p class="sub">Al enviar, se abre WhatsApp con tu mensaje listo para mandar a nuestro asesor.</p>
+      </div>
+
+      <form id="formCotizacion" novalidate>
+        <label>Nombre
+          <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+        </label>
+        <label>Ciudad
+          <input type="text" id="ciudad" name="ciudad" autocomplete="address-level2" required>
+        </label>
+        <label>Teléfono
+          <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" required>
+        </label>
+        <label>Colchón de interés
+          <select id="colchon" name="colchon">
+            <option value="">Aún no lo sé</option>
+            <option>Básico ($950.000)</option>
+            <option>Medio ($1.255.000)</option>
+            <option>Gama alta - Platino Diamante ($3.500.000)</option>
+          </select>
+        </label>
+        <p class="error" id="error" role="alert"></p>
+        <button type="submit">Enviar por WhatsApp</button>
+        <p class="aviso">Usaremos tus datos solo para responder tu cotización.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 ¡La gran feria del colchón! · Colombia</footer>
+
+<script>
+  const NUMERO = "573208027555";
+
+  // Botones "Cotizar este colchón": eligen el colchón y llevan al formulario
+  document.querySelectorAll("[data-colchon]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("colchon").value = btn.dataset.colchon;
+      document.getElementById("datos").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("nombre").focus({ preventScroll: true }), 500);
+    });
+  });
+
+  // Formulario -> WhatsApp
+  document.getElementById("formCotizacion").addEventListener("submit", e => {
+    e.preventDefault();
+    const nombre = document.getElementById("nombre").value.trim();
+    const ciudad = document.getElementById("ciudad").value.trim();
+    const telefono = document.getElementById("telefono").value.trim();
+    const colchon = document.getElementById("colchon").value;
+    const error = document.getElementById("error");
+
+    if (!nombre || !ciudad || !telefono) {
+      error.textContent = "Completa tu nombre, ciudad y teléfono para continuar.";
+      return;
+    }
+    if (telefono.replace(/\D/g, "").length < 7) {
+      error.textContent = "Revisa tu teléfono: parece incompleto.";
+      return;
+    }
+    error.textContent = "";
+
+    const mensaje =
+      "Hola, quiero cotizar un colchón.\n" +
+      "Nombre: " + nombre + "\n" +
+      "Ciudad: " + ciudad + "\n" +
+      "Teléfono: " + telefono + "\n" +
+      (colchon ? "Me interesa: " + colchon : "Aún no sé cuál elegir, necesito asesoría.");
+
+    window.open("https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(mensaje), "_blank", "noopener");
+  });
+</script>
+</body>
+</html>
